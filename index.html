@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LOGIN PAGE -->
+    
+    <div class="container" id="loginPage">
+        <h1>Bank Simulator</h1>
+
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+        <input type="text" id="accountNumber" placeholder="Enter Account Number">
+
+        <input type="password" id="pin" placeholder="Create 4 Digit PIN" maxlength="4">
+
+        <button onclick="startBank()">Continue</button>
+
+        <p id="loginError"></p>
+    </div>
+<!-- BANK PAGE -->
+
+    
+    <div class="container hidden" id="bankPage">
+
+        <h2 id="welcomeText"></h2>
+
+        <div class="balance-box">
+            <h3>Current Balance</h3>
+            <h1>₹ <span id="balance">5000</span></h1>
+        </div>
+
+        <div class="button-group">
+            <button onclick="showSection('depositSection')">Deposit</button>
+            <button onclick="showSection('withdrawSection')">Withdraw</button>
+            <button onclick="showSection('balanceSection')">Balance</button>
+            <button onclick="showSection('historySection')">History</button>
+        </div>
+
+
+        <!-- Deposit Section -->
+        <div class="section hidden" id="depositSection">
+            <h3>Deposit Amount</h3>
+
+            <input type="number" id="depositAmount" placeholder="Enter Amount">
+
+            <button onclick="depositMoney()">Deposit</button>
+        </div>
+
+
+        <!-- Withdraw Section -->
+        <div class="section hidden" id="withdrawSection">
+            <h3>Withdraw Amount</h3>
+
+            <input type="number" id="withdrawAmount" placeholder="Enter Amount">
+
+            <input type="password" id="withdrawPin" placeholder="Enter PIN" maxlength="4">
+
+            <button onclick="withdrawMoney()">Withdraw</button>
+        </div>
+
+
+        <!-- Balance Section -->
+        <div class="section hidden" id="balanceSection">
+            <h3>Your Current Balance:</h3>
+            <h2>₹ <span id="balanceDisplay">5000</span></h2>
+        </div>
+
+
+        <!-- History Section -->
+        <div class="section hidden" id="historySection">
+            <h3>Transaction History</h3>
+            <ul id="historyList"></ul>
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
